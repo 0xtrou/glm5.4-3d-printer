@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0c0f" />
+    <meta
+      name="description"
+      content="Licences of the software included in GLM 5.4 3D Printer: Three.js under the MIT License."
+    />
+    <title>Licences — GLM 5.4 3D Printer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b0c0f'/%3E%3Cpath d='M12 5 20 9.5 12 14 4 9.5z' fill='%23ff6a45'/%3E%3Cpath d='M4 13l8 4.5 8-4.5M4 17l8 4.5 8-4.5' fill='none' stroke='%23ff6a45' stroke-width='1.7' stroke-linejoin='round' opacity='.65'/%3E%3C/svg%3E"
+    />
+    <style>
+      :root {
+        --bg: #0b0c0f;
+        --text: #f3f5f8;
+        --body: #d7dbe2;
+        --muted: #9aa2ad;
+        --accent: #ff8a6b;
+        --line: rgba(255, 255, 255, 0.08);
+        --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(120% 90% at 50% -10%, #1b1f28 0%, var(--bg) 55%) fixed;
+        color: var(--body);
+        font: 400 16px/1.65 var(--font);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      main {
+        max-width: 46rem;
+        margin: 0 auto;
+        padding: 28px 22px 72px;
+      }
+
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 16px;
+        margin-bottom: 52px;
+      }
+
+      .top a {
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+      }
+
+      .brand svg {
+        width: 22px;
+        height: 22px;
+        color: var(--accent);
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linejoin: round;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 5px 12px 5px 10px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.04);
+        font-size: 13px;
+        font-weight: 550;
+      }
+
+      .badge:hover {
+        background: rgba(255, 255, 255, 0.07);
+      }
+
+      .badge svg {
+        width: 15px;
+        height: 15px;
+        fill: currentColor;
+      }
+
+      a {
+        color: var(--accent);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      h1 {
+        margin: 0;
+        color: var(--text);
+        font-size: clamp(28px, 5vw, 38px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+      }
+
+      .meta {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .lead {
+        margin: 26px 0 0;
+        padding: 14px 18px;
+        border-left: 3px solid var(--accent);
+        border-radius: 0 12px 12px 0;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        font-size: 17px;
+      }
+
+      h2 {
+        margin: 44px 0 10px;
+        color: var(--text);
+        font-size: 20px;
+        letter-spacing: -0.01em;
+      }
+
+      p {
+        margin: 10px 0;
+      }
+
+      /* Licence texts are quoted word for word. */
+      pre {
+        margin: 14px 0;
+        padding: 16px 18px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--body);
+        font: 400 13px/1.6 var(--mono);
+        white-space: pre-wrap;
+      }
+
+      .also {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px 18px;
+        margin-top: 56px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .also a {
+        color: var(--muted);
+      }
+
+      .also a:hover {
+        color: var(--text);
+      }
+
+      @media (max-width: 600px) {
+        main {
+          padding: 20px 18px 56px;
+        }
+
+        .top {
+          margin-bottom: 36px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <nav class="top" aria-label="Site">
+        <a class="brand" href="/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"
+            ><path d="M12 3 21 8 12 13 3 8z" /><path d="M3 12.5l9 5 9-5" /><path d="M3 17l9 5 9-5"
+          /></svg>
+          GLM 5.4 3D Printer
+        </a>
+        <a class="badge" href="https://github.com/0xtrou/glm5.4-3d-printer" target="_blank" rel="noopener noreferrer"
+          ><svg viewBox="0 0 16 16" aria-hidden="true"
+            ><path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+            /></svg
+          >GitHub</a
+        >
+      </nav>
+
+      <h1>Licences</h1>
+      <p class="meta">Last updated: 23 November 2026</p>
+      <p class="lead">The site includes one open-source library, Three.js. Its licence is reproduced in full below.</p>
+
+      <h2>Three.js</h2>
+      <p>
+        Three.js (release 187, package <code>three</code> version 0.187.0) draws the three-dimensional picture. It is
+        distributed under the MIT License. Project and source:
+        <a href="https://threejs.org" target="_blank" rel="noopener noreferrer">threejs.org</a>.
+      </p>
+      <pre>The MIT License
+
+Copyright © 2010-2026 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.</pre>
+
+      <h2>GitHub Octicons</h2>
+      <p>
+        The GitHub mark beside the site's name, and on this page, is the "mark-github" icon of
+        <a href="https://primer.style/foundations/icons" target="_blank" rel="noopener noreferrer">GitHub Octicons</a>,
+        released under the MIT License, Copyright (c) GitHub, Inc. It is used unaltered, as a link to the project's
+        repository.
+      </p>
+
+      <h2>Everything else on the site</h2>
+      <p>
+        The printer, the printable models, the textures, the other icons and the sounds are all generated by the
+        simulator's own code. The site bundles no fonts, no image files and no audio files: it uses the fonts of your
+        device.
+      </p>
+
+      <h2>The simulator's own code</h2>
+      <p>
+        The source code of the simulator is published at
+        <a href="https://github.com/0xtrou/glm5.4-3d-printer" target="_blank" rel="noopener noreferrer"
+          >github.com/0xtrou/glm5.4-3d-printer</a
+        >. Its licensing is the one stated in that repository; see section 3 of the <a href="/terms/">Terms of Use</a>.
+      </p>
+
+      <h2>Build tools</h2>
+      <p>
+        The site is built with Vite and TypeScript. These tools are used to produce the site and are not part of what
+        your browser loads.
+      </p>
+
+      <nav class="also" aria-label="More pages">
+        <span>See also:</span>
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="/terms/">Terms of Use</a>
+        <a href="/">Back to the printer</a>
+      </nav>
+    </main>
+  </body>
+</html>

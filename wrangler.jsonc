@@ -1,0 +1,19 @@
+/**
+ * Production: the built site is served as a Cloudflare Worker's static assets.
+ *
+ *   pnpm build      # dist/ must be current
+ *   wrangler deploy # plain `wrangler` on PATH (the host wrapper, personal account)
+ *
+ * The Worker answers only on the custom domain below, which also creates its DNS record.
+ */
+{
+  "name": "glm54-3d-printer",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "glm-5.4-printer.solo.engineer", "custom_domain": true }],
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

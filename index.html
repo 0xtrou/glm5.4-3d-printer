@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0c0f" />
+    <meta
+      name="description"
+      content="GLM 5.4 3D Printer: a desktop 3D printer simulated in your browser, with real slicing, real motion and every layer drawn as it is laid down."
+    />
+    <title>GLM 5.4 3D Printer — a desktop printer, simulated</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230b0c0f'/%3E%3Cpath d='M12 5 20 9.5 12 14 4 9.5z' fill='%23ff6a45'/%3E%3Cpath d='M4 13l8 4.5 8-4.5M4 17l8 4.5 8-4.5' fill='none' stroke='%23ff6a45' stroke-width='1.7' stroke-linejoin='round' opacity='.65'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="stage" aria-hidden="true"></div>
+
+    <div id="hud" data-sheet="closed">
+      <header class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3 21 8 12 13 3 8z" />
+          <path d="M3 12.5l9 5 9-5" />
+          <path d="M3 17l9 5 9-5" />
+        </svg>
+        <div>
+          <div class="brand-line">
+            <h1>GLM 5.4 3D Printer</h1>
+            <a
+              class="repo-badge"
+              href="https://github.com/0xtrou/glm5.4-3d-printer"
+              target="_blank"
+              rel="noopener noreferrer"
+              title="The source on GitHub (opens in a new tab)"
+            >
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+              <span class="long">Star on </span>GitHub
+            </a>
+          </div>
+          <p>A desktop 3D printer, simulated in your browser</p>
+        </div>
+      </header>
+
+      <nav class="toggles glass" aria-label="View options">
+        <button id="customize" class="toggle customize" type="button" aria-expanded="false" aria-controls="panel" aria-label="Choose what to print" data-short="Model">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12M6 9h6M8.5 13h1" /></svg>
+          <span>Customize</span>
+        </button>
+        <button id="toggle-auto" class="toggle" type="button" aria-pressed="true" title="Auto camera (C)" aria-label="Auto camera" data-short="Auto">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <circle cx="9" cy="9" r="7" />
+            <circle cx="9" cy="9" r="2.2" />
+            <path d="M9 2v3.2M15.1 5.5 12.3 7.1M15.1 12.5 12.3 10.9M9 16v-3.2M2.9 12.5 5.7 10.9M2.9 5.5 5.7 7.1" />
+          </svg>
+          <span>Auto camera</span>
+        </button>
+        <button id="toggle-ghost" class="toggle" type="button" aria-pressed="false" title="Ghost preview (G)" aria-label="Ghost preview" data-short="Ghost">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="13" height="13" rx="3" stroke-dasharray="2.4 2.2" />
+            <rect x="6" y="6" width="6" height="6" rx="1" />
+          </svg>
+          <span>Ghost preview</span>
+        </button>
+        <button id="toggle-gcode" class="toggle" type="button" aria-pressed="false" title="Show the G-code" aria-label="Show the G-code" data-short="G-code">
+          <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M6 4 2.5 9 6 14M12 4l3.5 5L12 14" /></svg>
+          <span>G-code</span>
+        </button>
+        <button id="toggle-sound" class="toggle" type="button" aria-pressed="false" title="Machine sound" aria-label="Machine sound" data-short="Sound">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <path d="M3 7.5v3h2.5L9 13.5v-9L5.5 7.5z" />
+            <path d="M11.5 6.5a3.5 3.5 0 0 1 0 5M13.5 4.5a6.2 6.2 0 0 1 0 9" />
+          </svg>
+          <span>Sound</span>
+        </button>
+        <button id="btn-help" class="toggle" type="button" aria-expanded="false" aria-controls="help-popover" title="Shortcuts (?)" aria-label="Keyboard and mouse help" data-short="Help">
+          <svg viewBox="0 0 18 18" aria-hidden="true">
+            <circle cx="9" cy="9" r="7" />
+            <path d="M7.2 7.2a1.9 1.9 0 1 1 2.6 1.8c-.6.3-.8.7-.8 1.4M9 12.9v.2" />
+          </svg>
+          <span>Help</span>
+        </button>
+        <div id="help-popover" class="popover glass" hidden>
+          <h2>Keyboard and mouse</h2>
+          <dl class="keys">
+            <div><dt><kbd>Space</kbd></dt><dd>Print, pause or resume</dd></div>
+            <div><dt><kbd>R</kbd></dt><dd>Restart the print</dd></div>
+            <div><dt><kbd>1</kbd>–<kbd>4</kbd></dt><dd>Camera: hero, action, top, nozzle</dd></div>
+            <div><dt><kbd>C</kbd></dt><dd>Auto camera on or off</dd></div>
+            <div><dt><kbd>G</kbd></dt><dd>Ghost preview</dd></div>
+            <div><dt>Drag</dt><dd>Orbit around the printer</dd></div>
+            <div><dt>Scroll</dt><dd>Zoom</dd></div>
+            <div><dt>Slider</dt><dd>Scrub through the print</dd></div>
+          </dl>
+        </div>
+      </nav>
+
+      <aside id="panel" class="panel glass" aria-label="What to print">
+        <section>
+          <h2>What to print</h2>
+          <div id="models" class="models" role="radiogroup" aria-label="Model"></div>
+        </section>
+        <section>
+          <h2>Filament</h2>
+          <div id="filaments" class="swatches" role="radiogroup" aria-label="Filament colour"></div>
+        </section>
+        <section>
+          <h2>Speed</h2>
+          <div id="speeds" class="segmented" role="radiogroup" aria-label="Speed"></div>
+        </section>
+      </aside>
+
+      <section class="status glass" aria-label="Print status">
+        <div class="status-top">
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 72 72" aria-hidden="true">
+              <circle class="ring-track" cx="36" cy="36" r="31" />
+              <circle id="ring" class="ring-fill" cx="36" cy="36" r="31" />
+            </svg>
+            <span id="percent" class="percent">0%</span>
+          </div>
+          <div class="status-body">
+            <p id="status-line" class="status-line" role="status">Ready to print</p>
+            <span id="paused-badge" class="badge" hidden>Paused</span>
+            <dl class="stats">
+              <div><dt>Layer</dt><dd id="stat-layer">– / –</dd></div>
+              <div><dt>Nozzle</dt><dd id="stat-nozzle">24 °C</dd></div>
+              <div><dt>Bed</dt><dd id="stat-bed">24 °C</dd></div>
+              <div><dt>Speed</dt><dd id="stat-speed">0 mm/s</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p id="time-line" class="time-line">Pick a model and press Print</p>
+        <label class="scrub">
+          <span class="sr-only">Scrub through the print</span>
+          <input id="scrubber" type="range" min="0" max="1000" step="1" value="0" />
+        </label>
+        <div class="transport" role="toolbar" aria-label="Playback">
+          <button id="btn-primary" class="primary" type="button" data-state="play">Print</button>
+          <button id="btn-restart" class="ghost" type="button" title="Restart (R)">Restart</button>
+          <div id="shots" class="segmented" role="radiogroup" aria-label="Camera"></div>
+        </div>
+      </section>
+
+      <footer class="legal">
+        <span>© 2026 GLM 5.4 3D Printer</span>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/licences/">Licences</a>
+      </footer>
+
+      <pre id="gcode" class="gcode glass" aria-label="G-code" hidden></pre>
+      <div id="busy" class="pill glass" hidden><span class="spinner" aria-hidden="true"></span>Slicing model…</div>
+      <div id="toast" class="toast glass" role="status" hidden></div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
