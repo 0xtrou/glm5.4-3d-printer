@@ -13,6 +13,8 @@ and a colour, and watch.
 
 **Live: <https://glm-5.4-printer.solo.engineer>**
 
+On X: [@_solo_engineer](https://x.com/_solo_engineer), the official account for solo.engineer projects.
+
 ## Run it
 
 ```bash
