@@ -4,3 +4,4 @@ dist/
 *.local
 .wrangler/
 .DS_Store
+.vercel

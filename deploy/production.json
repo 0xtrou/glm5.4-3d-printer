@@ -1,0 +1,54 @@
+{
+  "$comment": "Every resource this repo owns. Applied by scripts/deploy.mjs, diffed live by `check`. Ids are not secrets; no secret values live here. Deploys are manual (Vercel CLI), the Git link is disconnected.",
+  "public_urls": [
+    "https://opensource.solo.engineer/printer/"
+  ],
+  "base_path": "/printer",
+  "vercel": {
+    "team_id": "team_8uJP6ydO0XIry6lzBuHU1VDg",
+    "token_env": "VERCEL_API_KEY",
+    "cli": "vercel@latest",
+    "project": "glm54-3d-printer",
+    "settings": {
+      "framework": "vite",
+      "buildCommand": "pnpm build",
+      "installCommand": "pnpm install --frozen-lockfile",
+      "outputDirectory": "dist",
+      "rootDirectory": null
+    },
+    "domains": [
+      "glm54-3d-printer.vercel.app"
+    ],
+    "domains_note": "Only the project's own vercel.app alias. The public URL is reached through the solo-opensource index project's rewrites (github.com/0xtrou/solo.engineer packages/opensource/vercel.json). No custom domain belongs here: the legacy hostname is a 301 on solo-legacy-redirects.",
+    "env": [],
+    "git_link": "disconnected"
+  },
+  "cloudflare": {
+    "token_env": "CLOUDFLARE_API_TOKEN",
+    "dns": [
+      {
+        "zone": "solo.engineer",
+        "zone_id": "04c8962c262cd2ceece2fea6271d8c69",
+        "type": "CNAME",
+        "name": "opensource.solo.engineer",
+        "content": "cname.vercel-dns.com",
+        "proxied": true,
+        "$comment": "Host of the public URL. Owned by github.com/0xtrou/solo.engineer (project solo-opensource), which rewrites /printer to this project."
+      }
+    ]
+  },
+  "retired": {
+    "date": "2026-12-07",
+    "comment": "Moved from Cloudflare Workers to Vercel. Do not recreate.",
+    "workers": [
+      "glm54-3d-printer"
+    ],
+    "routes": [
+      "opensource.solo.engineer/printer*"
+    ],
+    "legacy_host": "glm-5.4-printer.solo.engineer (now a 301 on solo-legacy-redirects)",
+    "files": [
+      "wrangler.jsonc"
+    ]
+  }
+}
