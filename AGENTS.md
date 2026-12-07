@@ -73,7 +73,7 @@ Localhost only. Never bind a server to `0.0.0.0`.
 | `src/scene/effects.ts` | `createEffects(parts)`: fans, spool, filament, lights, LCD |
 | `src/ui/` | `hud.ts`, `audio.ts`, `style.css` |
 | `public/` | `privacy/`, `terms/`, `licences/`: static pages, no scripts, linked from the footer |
-| `wrangler.jsonc` | Production: the Worker's name, its static assets and its routes |
+| `vercel.json`, `deploy/production.json`, `scripts/deploy.mjs` | Production: the Vercel project, its build settings, domains and the deploy/check script |
 
 ## Visual direction
 
@@ -98,23 +98,17 @@ Localhost only. Never bind a server to `0.0.0.0`.
 
 ## Deploying
 
-Only on the owner's instruction, and only after `pnpm check` is green.
+Only on the owner's instruction, and only after `pnpm check` is green. Deploys are by hand with the Vercel CLI (no CI, no Git
+auto-deploy), driven by `deploy/production.json`:
 
 ```bash
-wrangler whoami      # from this folder: must show the account that owns the zone
-wrangler deploy --dry-run
-wrangler deploy
+pnpm run deploy         # needs VERCEL_API_KEY; ensures the project, then vercel deploy --prod
+pnpm run deploy:check   # read-only diff of live state against the manifest; must show zero drift
 ```
 
-`wrangler` is the wrapper on `PATH` for that one account. Never `pnpm exec wrangler` or
-`npx wrangler`: they skip the wrapper and run without its login. Then compare every file of
-`dist/` with the live site (a SHA-256 of each is enough) and load the live page with
-`?debug=1&report=1` to read an empty `errors` list.
+Then load the live page with `?debug=1&report=1` to read an empty `errors` list. Rollback: promote an earlier deployment
+in Vercel (`vercel rollback`). The site was moved from Cloudflare Workers on 2026-12-07; see `retired` in the manifest.
 
-Rollback: `wrangler deployments status` lists the versions, `wrangler rollback <version-id>`
-restores an earlier one, and `wrangler delete` removes the Worker and its domain, which is the
-way back to having no site. A new Worker name should first be rehearsed on a throwaway name
-with no domain: deploy it, then delete it.
 
 ## Checking the picture
 
@@ -159,15 +153,6 @@ a `name` (`bed-plate`, `status-led`, `roads`, `rig-static-<colour>`, ...).
 - **A white page from the headless browser is usually no server**, not a bug in the page:
   check `lsof -nP -iTCP:5173 -sTCP:LISTEN` first. An interrupted request stops the dev server
   and every sub-agent that was running.
-- **The first deploy of a new Worker name can fail after the upload** with "This Worker does
-  not exist on your account [code: 10007]". wrangler 4.157.0 asks for the Worker's settings
-  before they are readable, gives up, and never reaches the step that attaches the domain. The
-  Worker then exists without an address. Run `wrangler deploy` again and confirm with
-  `wrangler deployments status`.
-- **`wrangler delete` does not wait for an answer** when it is run from an agent: the
-  confirmation falls back to "yes". Run it only when the Worker is meant to go.
-- **A new custom domain has no certificate for about two minutes.** The TLS handshake fails
-  until Cloudflare has issued it; that is not a broken deploy.
 - **`shadow.camera` needs `updateProjectionMatrix()`** after its bounds change, or the old
   frustum stays in force.
 - **`HTMLElement.hidden` is `boolean | "until-found"`**, so `!element.hidden` is not a boolean

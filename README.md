@@ -2,7 +2,7 @@
 
 [![Live](https://img.shields.io/badge/live-opensource.solo.engineer%2Fprinter-ff6a45)](https://opensource.solo.engineer/printer)
 [![Three.js](https://img.shields.io/badge/Three.js-r187-222222)](https://threejs.org)
-[![Hosted on Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-static%20assets-F38020)](https://developers.cloudflare.com/workers/static-assets/)
+[![Hosted on Vercel](https://img.shields.io/badge/Vercel-static-000)](https://vercel.com)
 
 A desktop FDM 3D printer, simulated in the browser with Three.js. Nothing about the print is
 faked: the model is really sliced in the page, a simulated machine plays the toolpath back with
@@ -73,7 +73,7 @@ of the picture.
 | `src/ui/` | The interface and the synthesised sound |
 | `src/app.ts`, `src/main.ts` | Wiring, the render loop, start-up |
 | `public/` | The legal pages, as plain HTML with no scripts |
-| `wrangler.jsonc` | Where the built site is deployed |
+| `vercel.json`, `deploy/production.json`, `scripts/deploy.mjs` | Where and how the built site is deployed |
 
 Two facts explain most of the design. Print space is millimetres with Z up; scene space is
 centimetres with Y up, and `sceneX`, `sceneY`, `sceneZ` convert between them. The machine's
@@ -107,25 +107,22 @@ If code is added that fetches, stores or tracks anything, the privacy page has t
 
 ## Deploying
 
-The built site is served as a Cloudflare Worker's static assets, on the routes named in
-`wrangler.jsonc`:
+Production is the Vercel project `glm54-3d-printer` (team `team_8uJP6ydO0XIry6lzBuHU1VDg`), served at https://opensource.solo.engineer/printer/ through the
+`solo-opensource` index project's rewrites (github.com/0xtrou/solo.engineer, `packages/opensource/vercel.json`). The base path is `/printer`.
+
+Everything is declared in `deploy/production.json` (project settings, domains, env var names and where each value comes from,
+the Cloudflare DNS the URL depends on, and what was retired). Deploys are by hand with the Vercel CLI; there is no CI and no Git
+auto-deploy (the Git link is disconnected).
 
 ```bash
-pnpm check        # type check, tests and build: must be green
-wrangler whoami   # must show the account that owns the zone
-wrangler deploy
+export VERCEL_API_KEY=...        # token for the owner's Vercel team
+pnpm run deploy    # idempotent: ensures the project, settings, domains and env, then `vercel deploy --prod`
+pnpm run deploy:check # read-only diff of live state against deploy/production.json (exit 1 on drift); run it after every deploy
 ```
 
-`wrangler` is the wrapper on `PATH` that is logged in to the owner's Cloudflare account, never
-a copy from `node_modules`. Afterwards compare the live files with `dist/`, for example:
-
-```bash
-curl -s https://opensource.solo.engineer/printer/ | shasum -a 256   # same as: shasum -a 256 dist/printer/index.html
-```
-
-To roll back, `wrangler deployments status` lists the deployed versions and
-`wrangler rollback <version-id>` restores an earlier one. `wrangler delete` removes the Worker
-and its domain, which is the way back to having no site.
+Env var names: none (values are never committed; the manifest names the shell variable each one is set from).
+Set `CLOUDFLARE_API_TOKEN` as well to include the DNS check. Retired on 2026-12-07: the Cloudflare Worker(s) and route(s) listed under
+`retired` in the manifest. Do not recreate them.
 
 ## Verified, and not
 
