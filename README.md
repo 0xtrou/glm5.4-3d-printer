@@ -90,8 +90,9 @@ come from a hidden tab and say nothing about the machine.
 
 ## Privacy and legal pages
 
-The simulator makes no requests once the page has loaded, sets no cookies and stores nothing in
-the browser. The pages in `public/` say so in plain words and are linked from the footer of the
+Apart from PostHog product analytics and session replay (inputs masked, sent through the
+first-party proxy at `https://solo.engineer/ingest`), the simulator makes no requests once the
+page has loaded and stores nothing in the browser. The pages in `public/` say so in plain words and are linked from the footer of the
 simulator:
 
 - [/privacy/](https://opensource.solo.engineer/printer/privacy/) Privacy Policy

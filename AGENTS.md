@@ -47,8 +47,9 @@ Localhost only. Never bind a server to `0.0.0.0`.
 - **UI copy is English.** No emoji, no external fonts, no image files: visuals are code.
 - **No assets from third parties.** Every model, texture and icon is generated in code. The
   one exception is the GitHub mark beside the name, which links to the repository.
-- **The privacy page describes the code.** The simulator makes no requests after loading,
-  sets no cookies and stores nothing. Code that changes that must change `public/privacy/` in
+- **The privacy page describes the code.** Apart from the PostHog snippet in each page's
+  `<head>` (product analytics and session replay with inputs masked, through
+  `https://solo.engineer/ingest`), the simulator makes no requests after loading and stores nothing. Code that changes that must change `public/privacy/` in
   the same commit.
 
 ## Map
