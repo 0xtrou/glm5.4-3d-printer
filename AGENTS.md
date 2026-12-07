@@ -12,9 +12,9 @@ the head does the travelling (`src/scene/printer.ts`, `setPose`).
 
 ```bash
 pnpm install     # three, vite, typescript and @types/three are the only dependencies
-pnpm dev         # http://127.0.0.1:5173
-pnpm build       # production build in dist/
-pnpm preview     # serves dist/ at http://127.0.0.1:4173
+pnpm dev         # http://127.0.0.1:5173/printer/
+pnpm build       # production build in dist/printer/
+pnpm preview     # serves dist/ at http://127.0.0.1:4173/printer/
 pnpm typecheck   # tsc --noEmit
 pnpm test        # node --test on src/**/*.test.ts (Node strips the types itself)
 pnpm check       # typecheck + test + build: must be green before any hand-off
@@ -72,7 +72,7 @@ Localhost only. Never bind a server to `0.0.0.0`.
 | `src/scene/effects.ts` | `createEffects(parts)`: fans, spool, filament, lights, LCD |
 | `src/ui/` | `hud.ts`, `audio.ts`, `style.css` |
 | `public/` | `privacy/`, `terms/`, `licences/`: static pages, no scripts, linked from the footer |
-| `wrangler.jsonc` | Production: the Worker's name, its static assets and its custom domain |
+| `wrangler.jsonc` | Production: the Worker's name, its static assets and its routes |
 
 ## Visual direction
 
@@ -124,7 +124,7 @@ the page and save a screenshot, with no extra package:
 "$HOME/Library/Caches/ms-playwright/chromium_headless_shell-1243/chrome-headless-shell-mac-arm64/chrome-headless-shell" \
   --headless --use-angle=metal --hide-scrollbars --run-all-compositor-stages-before-draw \
   --window-size=1440,900 --virtual-time-budget=3500 --screenshot=/tmp/shot.png \
-  "http://127.0.0.1:5173/?debug=1&report=1&t=0.45&still=1&auto=0&cam=hero"
+  "http://127.0.0.1:5173/printer/?debug=1&report=1&t=0.45&still=1&auto=0&cam=hero"
 ```
 
 Load the page with `report=1` and read `<html data-report>`: phase, layer, camera, tier, errors.

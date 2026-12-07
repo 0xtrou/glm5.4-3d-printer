@@ -1,6 +1,6 @@
 # GLM 5.4 3D Printer
 
-[![Live](https://img.shields.io/badge/live-glm--5.4--printer.solo.engineer-ff6a45)](https://glm-5.4-printer.solo.engineer)
+[![Live](https://img.shields.io/badge/live-opensource.solo.engineer%2Fprinter-ff6a45)](https://opensource.solo.engineer/printer)
 [![Three.js](https://img.shields.io/badge/Three.js-r187-222222)](https://threejs.org)
 [![Hosted on Cloudflare Workers](https://img.shields.io/badge/Cloudflare%20Workers-static%20assets-F38020)](https://developers.cloudflare.com/workers/static-assets/)
 
@@ -11,7 +11,7 @@ acceleration, heating and cooling, and the deposited plastic is drawn road by ro
 Built for a general audience: it starts printing by itself when the page opens. Pick a model
 and a colour, and watch.
 
-**Live: <https://glm-5.4-printer.solo.engineer>**
+**Live: <https://opensource.solo.engineer/printer>**
 
 On X: [@_solo_engineer](https://x.com/_solo_engineer), the official account for solo.engineer projects.
 
@@ -19,12 +19,12 @@ On X: [@_solo_engineer](https://x.com/_solo_engineer), the official account for 
 
 ```bash
 pnpm install
-pnpm dev        # http://127.0.0.1:5173
+pnpm dev        # http://127.0.0.1:5173/printer/
 ```
 
 ```bash
-pnpm build      # production build in dist/
-pnpm preview    # serves dist/ at http://127.0.0.1:4173
+pnpm build      # production build in dist/printer/
+pnpm preview    # serves dist/ at http://127.0.0.1:4173/printer/
 pnpm check      # type check, tests and build: must be green
 ```
 
@@ -94,19 +94,19 @@ The simulator makes no requests once the page has loaded, sets no cookies and st
 the browser. The pages in `public/` say so in plain words and are linked from the footer of the
 simulator:
 
-- [/privacy/](https://glm-5.4-printer.solo.engineer/privacy/) Privacy Policy
-- [/terms/](https://glm-5.4-printer.solo.engineer/terms/) Terms of Use
-- [/licences/](https://glm-5.4-printer.solo.engineer/licences/) Licences (Three.js under the MIT
+- [/privacy/](https://opensource.solo.engineer/printer/privacy/) Privacy Policy
+- [/terms/](https://opensource.solo.engineer/printer/terms/) Terms of Use
+- [/licences/](https://opensource.solo.engineer/printer/licences/) Licences (Three.js under the MIT
   License, reproduced in full)
 
 The Vite dev server answers `/privacy/` with the simulator. In development open
-`/privacy/index.html`, or use `pnpm preview`.
+`/printer/privacy/index.html`, or use `pnpm preview`.
 
 If code is added that fetches, stores or tracks anything, the privacy page has to change with it.
 
 ## Deploying
 
-The built site is served as a Cloudflare Worker's static assets, on the custom domain named in
+The built site is served as a Cloudflare Worker's static assets, on the routes named in
 `wrangler.jsonc`:
 
 ```bash
@@ -119,7 +119,7 @@ wrangler deploy
 a copy from `node_modules`. Afterwards compare the live files with `dist/`, for example:
 
 ```bash
-curl -s https://glm-5.4-printer.solo.engineer/ | shasum -a 256   # same as: shasum -a 256 dist/index.html
+curl -s https://opensource.solo.engineer/printer/ | shasum -a 256   # same as: shasum -a 256 dist/printer/index.html
 ```
 
 To roll back, `wrangler deployments status` lists the deployed versions and
@@ -146,4 +146,4 @@ and its domain, which is the way back to having no site.
 
 The simulator's own code is published here without a licence, so no permission is given to
 reuse it beyond what the GitHub Terms of Service allow for public repositories. Three.js is
-used under the MIT License; see the [Licences page](https://glm-5.4-printer.solo.engineer/licences/).
+used under the MIT License; see the [Licences page](https://opensource.solo.engineer/printer/licences/).
