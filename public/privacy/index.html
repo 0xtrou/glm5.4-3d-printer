@@ -171,7 +171,13 @@
         }
       }
     </style>
-  </head>
+  <!-- Product analytics (PostHog, through the solo.engineer first-party proxy). -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlag resetPersonPropertiesForFlag setGroupPropertiesForFlag resetGroupPropertiesForFlag reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_qarLA7mS2V1swYcrdT57IjOK7ZZEYOlQO8mfxMreUFh', { api_host: 'https://solo.engineer/ingest', ui_host: 'https://us.posthog.com', person_profiles: 'identified_only', autocapture: true, capture_pageview: 'history_change', session_recording: { maskAllInputs: true } });
+posthog.register({ site: 'opensource.solo.engineer', app: 'printer' });
+</script>
+</head>
   <body>
     <main>
       <nav class="top" aria-label="Site">
@@ -191,21 +197,25 @@
       </nav>
 
       <h1>Privacy Policy</h1>
-      <p class="meta">Last updated: 23 November 2026</p>
-      <p class="lead">The short version: this simulator runs in your browser, and it collects no personal data.</p>
+      <p class="meta">Last updated: 7 December 2026</p>
+      <p class="lead">The short version: this simulator runs in your browser. The site uses PostHog for product analytics and session replay, with no accounts and with every input masked.</p>
 
       <h2>1. A site that runs in your browser</h2>
       <p>
         Everything you see and hear on this site is computed by your own browser: the model is sliced, the printer is
-        simulated and the picture and the sound are produced on your device. Once the page and its files have been
-        loaded, the site's code makes no further requests and sends nothing back.
+        simulated and the picture and the sound are produced on your device. Apart from the product analytics described
+        below, the site's code makes no further requests once the page and its files have been loaded.
       </p>
 
-      <h2>2. No accounts, no tracking, no storage</h2>
+      <h2>2. No accounts, and product analytics with PostHog</h2>
       <p>
-        The site has no sign-in, no forms, no newsletter, no advertising, no analytics and no tracking scripts. It sets
-        no cookies and stores nothing in your browser, neither in local storage nor in session storage nor in a
-        database.
+        The site has no sign-in, no forms, no newsletter and no advertising. It uses
+        <a href="https://posthog.com/privacy" target="_blank" rel="noopener noreferrer">PostHog</a> for product
+        analytics and session replay: pages viewed, clicks and the controls used, the browser, the device and the
+        approximate location derived from the IP address, and a replay of how the page was used, with every input
+        masked. The data is sent through solo.engineer to PostHog's servers in the United States. PostHog keeps an
+        anonymous identifier in a cookie and in local storage so that visits can be counted; no name or e-mail address
+        is collected, because the site never asks for one.
       </p>
       <p>
         The choices you make in it (the model, the filament colour, the speed and the camera) exist only in the open
@@ -221,8 +231,8 @@
         <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare's own privacy policy</a>.
       </p>
       <p>
-        The operator of this site has not turned on analytics or request logging for it, and receives no personal data
-        about visitors.
+        Apart from the PostHog analytics described above, the operator of this site has not turned on request
+        logging for it.
       </p>
 
       <h2>4. Links to other sites</h2>
@@ -234,8 +244,9 @@
 
       <h2>5. Your rights</h2>
       <p>
-        Because no personal data is collected through this site, there is nothing of yours for the operator to access,
-        correct or delete. If you have a question about privacy, open an issue in
+        The analytics described above are tied to an anonymous identifier, not to your name. You can block them with
+        any content blocker, or clear the identifier by deleting this site's cookies and storage. If you have a
+        question about privacy or want data removed, open an issue in
         <a href="https://github.com/0xtrou/glm5.4-3d-printer/issues" target="_blank" rel="noopener noreferrer"
           >the project's repository on GitHub</a
         >.
